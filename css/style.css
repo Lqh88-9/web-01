@@ -1,0 +1,583 @@
+/* ============================================================
+   我的成长驿站 · 个人网站  全站样式表
+   ★ 使用方法：把本文件内容整段复制，另存为 css/style.css
+     （产物面板只能导出 .txt，内容就是纯 CSS，直接改后缀即可）
+   ------------------------------------------------------------
+   布局：国字型（header → nav → banner → 左content + 右aside → footer）
+   风格：国风宣纸 + 墨线装裱（朱砂 #A63A2E / 黛青 #2E4756 / 纸色 #FBF7EC）
+   技法：float 浮动 + 清浮动、父相子绝二级导航、面包屑、
+         三列图片画廊、语义化标签
+   ------------------------------------------------------------
+   本版把原来的亮蓝配色块与"国风追加节"合并成一套，
+   同一选择器只写一次，不再出现后写的规则把前面盖掉、却查不出原因。
+   图片路径统一相对 css/ 目录，一律写 ../images/xxx。
+   ============================================================ */
+
+/* ── 全局清零（样式表开头必备两句）── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ═══════════ 〇、全站底：宣纸 ═══════════ */
+
+/* 两层背景叠着用：上层半透明米白纱把图片压淡，下层是宣纸纹理。
+   不压纱的话，山的淡墨会和正文挤在一起、看不清字。
+   background-attachment: fixed 让纹理不随滚动跑，读起来更稳。 */
+body {
+    font-family: "Songti SC", "SimSun", "宋体", serif;
+    font-size: 15px;
+    color: #2A2A28;
+    line-height: 1.9;
+    background-color: #EFE7D6;          /* 图片缺失时的兜底色 */
+    background-image:
+        linear-gradient(rgba(250, 246, 235, 0.66), rgba(250, 246, 235, 0.66)),
+        url(../images/bg-paper.jpg);
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+a { color: #2E4756; text-decoration: none; }
+a:hover { color: #A63A2E; text-decoration: underline; }
+::selection { background: #A63A2E; color: #FBF7EC; }
+
+/* ── 整站容器：定宽 1000px 居中（"国"字外框）──
+   外圈 7px 米色是"衬纸"（裱画时垫在画心外的那层），
+   再外一圈 1px 墨线收边。用 box-shadow 画，不占宽度，
+   所以不会把 660 + 295 两列挤掉行。 */
+#container {
+    width: 1000px;
+    margin: 0 auto;
+    background-color: #FBF7EC;
+    border: 1px solid #C9BEA6;
+    box-shadow: 0 0 0 7px #F5EEDF, 0 0 0 8px #C9BEA6;
+    position: relative;
+}
+
+/* ═══════════ 一、头部 header ═══════════ */
+
+/* 去掉整块蓝底改纸白：上沿一道墨线当天头，
+   下沿用 double 双线当页眉分栏。 */
+header {
+    height: 88px;
+    background: #FBF7EC;
+    border-top: 4px solid #2E4756;
+    border-bottom: 3px double #C9BEA6;
+    overflow: hidden;
+}
+
+header .logo {
+    float: left;
+    height: 80px;
+    line-height: 80px;
+    padding-left: 24px;
+    color: #2A2A28;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 30px;
+    font-weight: normal;
+    letter-spacing: 6px;
+}
+
+/* 站名后那枚"驿"字印是纯 CSS 生成的，HTML 里不用加标签：
+   inset 双层阴影 = 印泥边缘的一圈纸色留白。 */
+header .logo::after {
+    content: "驿";
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 24px;
+    margin-left: 14px;
+    vertical-align: 5px;
+    background: #A63A2E;
+    color: #FBF7EC;
+    font-size: 17px;
+    letter-spacing: 0;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px #A63A2E, inset 0 0 0 2px rgba(251, 247, 236, 0.7);
+}
+
+header .slogan {
+    float: right;
+    height: 80px;
+    line-height: 80px;
+    padding-right: 24px;
+    color: #8B7B60;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+/* ═══════════ 二、导航 nav（横向 + 二级下拉）═══════════ */
+
+nav ul { list-style: none; margin: 0; padding: 0; background: #2E4756; }
+/* 清浮动用 clearfix；⚠ 不要写 overflow:hidden，会把二级菜单裁掉 */
+nav > ul::after { content: ""; display: block; clear: both; }
+nav li { float: left; position: relative; }      /* 父相：父 li 当定位基准 */
+
+nav li > a {
+    display: block;
+    height: 46px;
+    line-height: 46px;
+    padding: 0 26px;
+    color: #F3EDE0;
+    text-decoration: none;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+nav li > a:hover { background: #243A47; text-decoration: none; }
+
+/* 当前页：朱砂底 + 底部一线纸色，像夹在书里的书签 */
+nav li > a.current {
+    background: #A63A2E;
+    color: #FBF7EC;
+    box-shadow: inset 0 -2px 0 #F3EDE0;
+}
+
+/* 二级菜单默认隐藏，悬停一级时展开（子绝：浮起不占位） */
+nav li ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 152px;
+    padding: 4px 0;
+    background: #FBF7EC;
+    border: 1px solid #C9BEA6;
+    border-top: 3px solid #A63A2E;
+    box-shadow: 2px 4px 0 rgba(42, 42, 40, 0.08);
+    z-index: 10;                                  /* 盖住下面的 banner */
+}
+nav li:hover > ul { display: block; }
+nav li ul li { float: none; }
+nav li ul li a {
+    height: 36px;
+    line-height: 36px;
+    padding: 0 16px;
+    color: #3A3730;
+    background: #FBF7EC;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+nav li ul li a:hover { background: #F3EDE0; color: #A63A2E; }
+
+/* ═══════════ 三、Banner 通栏 ═══════════ */
+
+/* 照片不动，遮罩由亮蓝换成墨色（低饱和），标题字距拉到 10px，
+   字与字之间松开来，看起来像题字而不是标语。 */
+#banner {
+    height: 190px;
+    background: #D6E4F0 url(../images/back.png) center/cover no-repeat;
+    border-bottom: 3px double #C9BEA6;
+    position: relative;
+}
+#banner .banner-text {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background: rgba(42, 42, 40, 0.56);
+    color: #FBF7EC;
+    text-align: center;
+}
+#banner h2 {
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: 10px;
+    margin-top: 44px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+#banner p {
+    display: inline-block;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(237, 228, 206, 0.55);
+    color: #EDE4CE;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 14px;
+    letter-spacing: 5px;
+}
+
+/* ═══════════ 四、面包屑 ═══════════ */
+
+.crumb {
+    background: #F7F1E3;
+    border-bottom: 1px solid #E3DAC6;
+    padding: 8px 20px;
+}
+.crumb ul { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.crumb li {
+    float: left;
+    line-height: 20px;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 14px;
+    color: #8B7B60;
+}
+/* 分隔符放在 li::after 上，最后一项用 :last-child 去掉尾巴 */
+.crumb li::after { content: "›"; margin: 0 8px; color: #BDB096; }
+.crumb li:last-child::after { content: ""; margin: 0; }
+.crumb li a { color: #2E4756; }
+.crumb li a:hover { color: #A63A2E; text-decoration: underline; }
+.crumb li.cur { color: #2A2A28; }
+
+/* ═══════════ 五、国字型主体：左内容 + 右侧栏 ═══════════ */
+
+main { overflow: hidden; padding: 15px; position: relative; }
+
+/* 装订线：线装书翻开时书脊一侧有一排订线。
+   repeating-linear-gradient 画 9px 实、10px 虚，竖直重复，
+   出来就是"一针一针"的节奏。放在 main 上而不是 #container 上，
+   是为了不穿过导航条。 */
+main::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom,
+        #C0B49A 0, #C0B49A 9px,
+        transparent 9px, transparent 19px);
+    opacity: 0.5;
+}
+
+#content { float: left;  width: 660px; }     /* 左：主内容 */
+aside    { float: right; width: 295px; }     /* 右：侧边栏 */
+/* 660 + 295 + 30(main 左右 padding) = 985 < 998 内宽 ✅ 不会掉行 */
+
+/* ── 正文卡片：信笺双框 ──
+   外框 1px 墨线，内衬一道路色淡线（内阴影画的，距边 5px），
+   就是信笺纸上的双框；直角才收得住，圆角一律去掉。 */
+#content article {
+    background: #FBF7EC;
+    border: 1px solid #D9CFB8;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 5px #FBF7EC, inset 0 0 0 6px #E9E0CC;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+#content h3 {
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 19px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    color: #2A2A28;
+    border-left: 4px solid #A63A2E;
+    border-bottom: 1px solid #E9E0CC;
+    padding: 0 0 6px 10px;
+    margin-bottom: 12px;
+}
+
+#content p {
+    text-indent: 2em;
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.95;
+    color: #33302B;
+}
+#content p.noindent { text-indent: 0; }
+#content b { color: #A63A2E; font-weight: normal; border-bottom: 1px solid #E0C9B8; }
+
+/* 读书笔记里每篇单独一节，节间加一道细虚线分开 */
+#content article section + section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #E9E0CC;
+}
+#content article section h3 {
+    font-size: 16px;
+    padding-left: 8px;
+    border-left-width: 3px;
+    border-bottom: none;
+    margin-bottom: 4px;
+}
+
+/* 图片与图注：照片外面 4px 纸色 + 1px 墨线，像裱好挂上去的 */
+figure { margin: 12px 0; text-align: center; }
+figure img {
+    max-width: 100%;
+    border: 4px solid #F3EDE0;
+    box-shadow: 0 0 0 1px #D9CFB8;
+    border-radius: 0;
+}
+figcaption {
+    margin-top: 6px;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 13px;
+    color: #8B7B60;
+    letter-spacing: 1px;
+}
+
+/* 新闻/动态列表（首页与列表页共用） */
+ul.news { list-style: none; margin: 0; padding: 0; }
+ul.news li { padding: 9px 0; border-bottom: 1px solid #E9E0CC; font-size: 15px; }
+ul.news li:last-child { border-bottom: none; }
+ul.news li a { color: #33302B; }
+ul.news li a:hover { color: #A63A2E; text-decoration: none; }
+ul.news li span {
+    float: right;
+    color: #8B7B60;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* 上一条 / 下一条 */
+.pager { overflow: hidden; font-size: 13px; }
+.pager .prev { float: left; }
+.pager .next { float: right; }
+
+/* 两个细节类：必须带 #content 前缀。
+   纯类选择器 .more 权重 0-1-0，会被 #content p（1-0-1）压住，
+   text-indent 等于白写；加前缀变 1-1-1 才真正生效。 */
+#content p.more { text-align: right; text-indent: 0; }
+#content p.meta {
+    color: #8B7B60;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 13px;
+    text-indent: 0;
+    letter-spacing: 1px;
+}
+
+/* ── 侧边栏小块：窄信笺，标题也是朱砂竖栏 ── */
+aside .box {
+    margin-bottom: 14px;
+    background: #FBF7EC;
+    border: 1px solid #D9CFB8;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 4px #FBF7EC, inset 0 0 0 5px #E9E0CC;
+}
+aside .box h4 {
+    background: transparent;
+    color: #2A2A28;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    padding: 8px 12px 6px;
+    border-left: 4px solid #A63A2E;
+    border-bottom: 1px solid #E3DAC6;
+}
+aside .box ul { list-style: none; margin: 0; padding: 8px 12px; font-size: 13px; }
+aside .box li { padding: 5px 0; border-bottom: 1px dashed #E3DAC6; }
+aside .box li:last-child { border-bottom: none; }
+aside .box li span {
+    float: right;
+    color: #8B7B60;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 12px;
+}
+aside .box img { width: 100%; display: block; }
+
+/* ═══════════ 六、图片画廊（三列装裱）═══════════ */
+
+/* 32% × 3 + 2% × 2 = 100%；height 固定 180px，
+   比例不同的照片也整齐；object-fit: cover 裁掉多余部分 */
+.gallery { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.gallery li {
+    float: left;
+    width: 32%;
+    height: 180px;
+    margin: 0 2% 2% 0;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #FBF7EC;                 /* 装裱卡纸 */
+    box-shadow: 0 0 0 1px #C9BEA6;             /* 外沿墨线 */
+    background: #EDE6D6;
+}
+.gallery li:nth-child(3n) { margin-right: 0; }  /* 每行第 3 个不要右边距 */
+.gallery a { display: block; height: 100%; }
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+}
+/* 悬停镜头推近 */
+.gallery li:hover img { transform: scale(1.08); }
+.gallery .cap {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 6px 10px;
+    background: rgba(42, 42, 40, 0.72);
+    color: #FBF7EC;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.gallery li:hover .cap { opacity: 1; }
+
+/* ═══════════ 七、音视频（影像小记）═══════════ */
+
+.media-box { margin: 14px 0 4px; }
+
+/* 视频：宽度先撑满父容器，再由 max-width 兜住，不会顶破 660px 的栏宽；
+   外框和照片同一套装裱，颜色统一。 */
+.media-box video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 4px solid #F3EDE0;
+    box-shadow: 0 0 0 1px #D9CFB8;
+    background: #2A2A28;                 /* 视频未加载时是墨底，不是白块 */
+}
+/* 音频条：浏览器原生控件改不了内部配色，只给一条细线收边 */
+.media-box audio {
+    display: block;
+    width: 100%;
+    margin: 12px 0 0;
+    outline: 1px solid #E9E0CC;
+    background: #F7F1E3;
+}
+.media-box .tip {
+    text-indent: 0;
+    margin-top: 8px;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 13px;
+    color: #8B7B60;
+    letter-spacing: 1px;
+}
+
+/* ═══════════ 八、表格与表单 ═══════════ */
+
+table.timetable { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.timetable th,
+table.timetable td {
+    border: 1px solid #C9BEA6;
+    padding: 6px 10px;
+    text-align: center;
+}
+table.timetable th {
+    background: #2E4756;
+    color: #F7F1E3;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+table.timetable tr:nth-child(even) td { background: #F7F1E3; }
+
+form.msg label { display: block; margin: 10px 0 4px; font-weight: bold; color: #3A3730; }
+form.msg input[type="text"],
+form.msg input[type="email"],
+form.msg input[type="tel"],
+form.msg select,
+form.msg textarea {
+    width: 60%;
+    height: 32px;
+    padding: 0 8px;
+    background: #FDFAF2;
+    border: 1px solid #C9BEA6;
+    border-radius: 0;
+    color: #33302B;
+    font-family: inherit;
+}
+form.msg textarea {
+    width: 100%;
+    height: 110px;
+    padding: 8px;
+    line-height: 1.8;
+}
+form.msg input:focus,
+form.msg textarea:focus,
+form.msg select:focus {
+    border-color: #A63A2E;
+    box-shadow: 0 0 0 2px rgba(166, 58, 46, 0.12);
+    outline: none;
+}
+form.msg input[type="submit"],
+form.msg input[type="reset"] {
+    margin-top: 12px;
+    padding: 7px 26px;
+    background: #A63A2E;
+    border: 1px solid #8E3025;
+    border-radius: 0;
+    color: #FBF7EC;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+form.msg input[type="submit"]:hover { background: #8E3025; }
+form.msg input[type="reset"] {
+    margin-left: 10px;
+    background: #8B7B60;
+    border-color: #7A6B52;
+}
+form.msg input[type="reset"]:hover { background: #7A6B52; }
+
+address.contact { font-style: normal; line-height: 2; }
+
+/* ═══════════ 九、页脚 ═══════════ */
+
+footer {
+    background: #2E4756;
+    border-top: 3px solid #A63A2E;
+    color: #DCD2BE;
+    text-align: center;
+    padding: 18px 0;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+footer a { color: #DCD2BE; margin: 0 6px; }
+footer a:hover { color: #FBF7EC; text-decoration: underline; }
+footer .copyright { margin-top: 6px; font-size: 12px; color: #9BABBA; letter-spacing: 1px; }
+
+/* 回到顶部：方形印面，不再是圆钮 */
+#backtop {
+    position: fixed;
+    right: 20px;
+    bottom: 30px;
+    display: block;
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    text-align: center;
+    background: #A63A2E;
+    color: #FBF7EC;
+    border-radius: 0;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+    font-size: 18px;
+    opacity: 0.78;
+    box-shadow: inset 0 0 0 2px rgba(251, 247, 236, 0.55);
+}
+#backtop:hover { background: #8E3025; opacity: 1; }
+
+/* ═══════════ 十、窄屏与打印 ═══════════ */
+
+/* 窗口偏窄时页边会顶到屏幕边：收窄衬纸、容器改满宽 */
+@media (max-width: 1080px) {
+    #container { box-shadow: 0 0 0 4px #F5EEDF, 0 0 0 5px #C9BEA6; }
+}
+@media (max-width: 1040px) {
+    #container { width: 100%; box-shadow: none; border-left: none; border-right: none; }
+    main { padding: 10px; }
+    #content { width: 64%; }
+    aside    { width: 33%; }
+}
+/* 手机宽度改单列：侧栏落到正文下方 */
+@media (max-width: 760px) {
+    #content, aside { float: none; width: 100%; }
+    main::before { display: none; }
+    header { height: 72px; }
+    header .logo { height: 64px; line-height: 64px; font-size: 22px; letter-spacing: 3px; }
+    header .slogan { display: none; }
+    nav li > a { padding: 0 14px; font-size: 15px; letter-spacing: 1px; }
+    #banner { height: 140px; }
+    #banner h2 { font-size: 22px; letter-spacing: 5px; margin-top: 34px; }
+    #content article { padding: 14px 16px; }
+    .gallery li { width: 48%; }
+    .gallery li:nth-child(3n) { margin-right: 2%; }
+    .gallery li:nth-child(2n) { margin-right: 0; }
+}
+
+/* 打印时背景图不出，纸色由 background-color 兜底 */
+@media print {
+    body { background: #FBF7EC; }
+    #container { box-shadow: none; border: none; width: auto; }
+    main::before { display: none; }
+    #backtop { display: none; }
+}

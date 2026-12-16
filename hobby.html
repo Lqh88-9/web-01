@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>我的成长驿站 - 兴趣爱好</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="top">
+    <div id="container">
+
+        <header>
+            <div class="logo">我的成长驿站</div>
+            <div class="slogan">记录 · 学习 · 成长</div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li>
+                    <a href="about.html">关于我 ▾</a>
+                    <ul>
+                        <li><a href="about.html#jianjie">个人简介</a></li>
+                        <li><a href="about.html#jingli">成长经历</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="hobby.html" class="current">兴趣爱好 ▾</a>
+                    <ul>
+                        <li><a href="hobby.html#sheying">摄影作品</a></li>
+                        <li><a href="hobby.html#dushu">读书笔记</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="news.html">生活动态 ▾</a>
+                    <ul>
+                        <li><a href="news.html#banji">班级动态</a></li>
+                        <li><a href="news.html#geri">个人日志</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">联系我们</a></li>
+            </ul>
+        </nav>
+
+        <div class="crumb">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li class="cur">兴趣爱好</li>
+            </ul>
+        </div>
+
+        <main>
+            <div id="content">
+
+                <article id="sheying">
+                    <h3>摄影作品</h3>
+                    <p class="noindent">下面是我这一年的部分摄影练习作品。加入摄影社团以后，我学会了用"三分法构图"，也慢慢懂得了光线对一张照片的影响。把鼠标移到图片上，可以看到作品名称。</p>
+                    <!-- 三列图片画廊：32% × 3 + 2% × 2 = 100% -->
+                    <ul class="gallery">
+                        <li><a href="images/gallery/p1.png"><img src="images/gallery/p1.png" alt="作品一"><span
+                                    class="cap">《晨光》 · 校园清晨</span></a></li>
+                        <li><a href="images/gallery/p2.png"><img src="images/gallery/p2.png" alt="作品二"><span
+                                    class="cap">《林荫道》 · 教学楼旁</span></a></li>
+                        <li><a href="images/gallery/p3.jpg"><img src="images/gallery/p3.jpg" alt="作品三"><span
+                                    class="cap">《湖边》 · 傍晚散步</span></a></li>
+                        <li><a href="images/gallery/p4.png"><img src="images/gallery/p4.png" alt="作品四"><span
+                                    class="cap">《一角》 · 图书馆窗外</span></a></li>
+                        <li><a href="images/gallery/p5.png"><img src="images/gallery/p5.png" alt="作品五"><span
+                                    class="cap">《归途》 · 放学路上</span></a></li>
+                        <li><a href="images/gallery/p6.png"><img src="images/gallery/p6.png" alt="作品六"><span
+                                    class="cap">《初雪》 · 冬日校园</span></a></li>
+                    </ul>
+                </article>
+
+                <article id="yingxiang">
+                    <h3>影像小记</h3>
+                    <p class="noindent">摄影社团的期末作业是交一段 1 分钟内的校园短视频，下面是我用手机拍摄剪辑的作品。视频本身是静音素材，背景音乐单独放在下面那条音轨里，播放时由脚本自动对齐时间。</p>
+                    <div class="media-box">
+                        <!-- muted 保证视频轨不发声，避免和下方音乐叠成两层；
+                             playsinline 让手机在页面内播放；preload=metadata 先读到总时长，
+                             结尾渐弱那段要用到 video.duration -->
+                        <video id="myVideo" controls muted playsinline preload="metadata"
+                            poster="images/video-cover.jpg">
+                            <source src="media/demo1.mp4" type="video/mp4">
+                            您的浏览器不支持 video 标签，或 media/ 目录中缺少视频文件。
+                        </video>
+                        <!-- MP3 的标准 MIME 是 audio/mpeg，写成 audio/mp3 部分浏览器会跳过 -->
+                        <audio id="myAudio" controls preload="metadata">
+                            <source src="media/BGM.mp3" type="audio/mpeg">
+                            您的浏览器不支持 audio 标签，或 media/ 目录中缺少音频文件。
+                        </audio>
+                        <p class="tip">提示：点一下视频的播放键，音乐会自动从头跟着响；拖动进度条时音乐位置会跟着跳。</p>
+                    </div>
+                </article>
+
+                <article id="dushu">
+                    <h3>读书笔记</h3>
+                    <section>
+                        <h3>《平凡的世界》</h3>
+                        <p>读完最大的感受是：普通人的奋斗同样值得尊敬。孙少平在困顿的生活里依然坚持读书，这种精神很打动我。</p>
+                    </section>
+                    <section>
+                        <h3>《昆虫记》</h3>
+                        <p>法布尔用几十年的时间观察一种小虫子，把"耐心"两个字写到了极致。做学问、写代码也一样，沉得下心才做得成事。</p>
+                    </section>
+                    <section>
+                        <h3>《图解 HTTP》</h3>
+                        <p>网页是怎么在浏览器里显示出来的？这本书用大量插图把请求与响应的过程讲得明明白白，是学网页开发的好入门书。</p>
+                    </section>
+                </article>
+
+            </div>
+
+            <aside>
+                <div class="box">
+                    <h4>摄影小技巧</h4>
+                    <ul>
+                        <li>三分法：主体放在交叉点上</li>
+                        <li>清晨与黄昏光线最柔和</li>
+                        <li>先想好要拍什么，再按快门</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>栏目导航</h4>
+                    <ul>
+                        <li><a href="#sheying">摄影作品</a></li>
+                        <li><a href="#yingxiang">影像小记</a></li>
+                        <li><a href="#dushu">读书笔记</a></li>
+                        <li><a href="about.html">关于我</a></li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>友情链接</h4>
+                    <ul>
+                        <li><a href="index.html">网站首页</a></li>
+                        <li><a href="contact.html">给我留言</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            <p>
+                <a href="index.html">首页</a> | <a href="about.html">关于我</a> |
+                <a href="hobby.html">兴趣爱好</a> | <a href="news.html">生活动态</a> |
+                <a href="contact.html">联系我们</a>
+            </p>
+            <div class="copyright">Copyright © 2026 我的成长驿站 · 个人课程设计作品</div>
+        </footer>
+
+    </div>
+    <a href="#top" id="backtop" title="回到顶部">↑</a>
+
+    <!-- JS 写在 </body> 之前：此时 video / audio 都已解析，getElementById 才拿得到元素 -->
+    <script>
+        (function () {
+            var video = document.getElementById('myVideo');
+            var bgm = document.getElementById('myAudio');
+            if (!video || !bgm) return;
+
+            var MAX_VOL = 0.35;   /* 音乐只当背景，压在人声/画面之后 */
+            var FADE = 2;         /* 结尾最后 2 秒渐弱，避免硬切 */
+
+            bgm.volume = MAX_VOL;
+            bgm.loop = false;
+
+            /* 把音乐时间点对齐到视频当前时间；音乐比视频长，只往前对，不回头 */
+            function alignAudio() {
+                try {
+                    if (!isFinite(video.currentTime)) return;
+                    var target = video.currentTime;
+                    if (isFinite(bgm.duration) && target > bgm.duration - 0.3) {
+                        target = Math.max(bgm.duration - 0.3, 0);
+                    }
+                    if (Math.abs(bgm.currentTime - target) > 0.35) {
+                        bgm.currentTime = target;
+                    }
+                } catch (e) {
+                    /* 音频元数据还没加载完时直接赋值会抛异常，这里静默跳过 */
+                }
+            }
+
+            function playAudio() {
+                var p = bgm.play();
+                if (p && typeof p.catch === 'function') { p.catch(function () { }); }
+            }
+
+            video.addEventListener('play', function () {
+                alignAudio();
+                playAudio();
+            });
+
+            video.addEventListener('pause', function () {
+                bgm.pause();
+            });
+
+            video.addEventListener('ended', function () {
+                bgm.pause();
+                try { bgm.currentTime = 0; } catch (e) { }
+                bgm.volume = MAX_VOL;
+            });
+
+            /* 拖动进度条：先停，落点后再对齐续播，不然画面在 40 秒而音乐还在原处 */
+            video.addEventListener('seeking', function () {
+                bgm.pause();
+            });
+
+            video.addEventListener('seeked', function () {
+                alignAudio();
+                if (!video.paused) playAudio();
+            });
+
+            video.addEventListener('timeupdate', function () {
+                var d = video.duration;
+                if (!isFinite(d) || d <= 0) { bgm.volume = MAX_VOL; return; }
+                var rest = d - video.currentTime;
+                if (rest <= FADE) {
+                    bgm.volume = Math.max(0, MAX_VOL * Math.max(rest, 0) / FADE);
+                } else if (bgm.volume !== MAX_VOL) {
+                    bgm.volume = MAX_VOL;
+                }
+            });
+
+            /* 反向联动：直接点音频控件时让视频跟着走，两个控件不会一个动一个停 */
+            bgm.addEventListener('play', function () {
+                if (video.paused) {
+                    var p = video.play();
+                    if (p && typeof p.catch === 'function') { p.catch(function () { }); }
+                }
+            });
+            bgm.addEventListener('pause', function () {
+                if (!video.paused && !video.ended) { video.pause(); }
+            });
+            bgm.addEventListener('ended', function () {
+                if (!video.paused) { video.pause(); }
+            });
+        })();
+    </script>
+</body>
+
+</html>

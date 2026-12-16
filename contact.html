@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>我的成长驿站 - 联系我们</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body id="top">
+    <div id="container">
+      <header>
+        <div class="logo">我的成长驿站</div>
+        <div class="slogan">记录 · 学习 · 成长</div>
+      </header>
+
+      <nav>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li>
+            <a href="about.html">关于我 ▾</a>
+            <ul>
+              <li><a href="about.html#jianjie">个人简介</a></li>
+              <li><a href="about.html#jingli">成长经历</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="hobby.html">兴趣爱好 ▾</a>
+            <ul>
+              <li><a href="hobby.html#sheying">摄影作品</a></li>
+              <li><a href="hobby.html#dushu">读书笔记</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="news.html">生活动态 ▾</a>
+            <ul>
+              <li><a href="news.html#banji">班级动态</a></li>
+              <li><a href="news.html#geri">个人日志</a></li>
+            </ul>
+          </li>
+          <li><a href="contact.html" class="current">联系我们</a></li>
+        </ul>
+      </nav>
+
+      <div class="crumb">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li class="cur">联系我们</li>
+        </ul>
+      </div>
+
+      <main>
+        <div id="content">
+          <article>
+            <h3>联系方式</h3>
+            <p class="noindent">
+              如果你对网站的栏目或内容有什么建议，欢迎通过下面任意一种方式联系我，也欢迎直接在留言板上留言。
+            </p>
+            <address class="contact">
+              <b>联系邮箱</b>：xiaoming@example.com<br />
+              <b>QQ 号码</b>：123456789<br />
+            </address>
+          </article>
+
+          <article>
+            <h3>留言板</h3>
+            <form class="msg" action="#" method="post">
+              <label for="name">姓名</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                placeholder="请输入您的姓名"
+              />
+
+              <label for="email">邮箱</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="name@example.com"
+              />
+
+              <label for="qq">QQ（选填）</label>
+              <input
+                type="text"
+                id="qq"
+                name="qq"
+                pattern="\d{5,11}"
+                title="请输入 5~11 位数字的 QQ 号"
+                placeholder="只填数字，例如 123456789"
+              />
+
+              <label>留言类型</label>
+              <p class="noindent">
+                <input type="radio" name="type" value="1" checked /> 内容建议
+                <input type="radio" name="type" value="2" /> 学习交流
+                <input type="checkbox" name="reply" /> 希望收到回复
+              </p>
+
+              <label for="content">留言内容</label>
+              <textarea
+                id="content"
+                name="content"
+                required
+                placeholder="请输入留言内容……"
+              ></textarea>
+
+              <input type="submit" value="提交留言" />
+              <input type="reset" value="重新填写" />
+            </form>
+          </article>
+        </div>
+
+        <aside>
+          <div class="box">
+            <h4>留言须知</h4>
+            <ul>
+              <li>请文明留言，友善交流</li>
+              <li>留下邮箱更容易收到回复</li>
+              <li>通常 3 天内回复</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>快速导航</h4>
+            <ul>
+              <li><a href="index.html">网站首页</a></li>
+              <li><a href="about.html">关于我</a></li>
+              <li><a href="hobby.html">摄影作品</a></li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <p>
+          <a href="index.html">首页</a> | <a href="about.html">关于我</a> |
+          <a href="hobby.html">兴趣爱好</a> | <a href="news.html">生活动态</a> |
+          <a href="contact.html">联系我们</a>
+        </p>
+        <div class="copyright">
+          Copyright © 2026 我的成长驿站 · 个人课程设计作品
+        </div>
+      </footer>
+    </div>
+    <a href="#top" id="backtop" title="回到顶部">↑</a>
+  </body>
+</html>
