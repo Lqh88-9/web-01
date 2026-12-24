@@ -79,18 +79,16 @@
                     <h3>影像小记</h3>
                     <p class="noindent">摄影社团的期末作业是交一段 1 分钟内的校园短视频，下面是我用手机拍摄剪辑的作品。视频本身是静音素材，背景音乐单独放在下面那条音轨里，播放时由脚本自动对齐时间。</p>
                     <div class="media-box">
-                        <!-- muted 保证视频轨不发声，避免和下方音乐叠成两层；
-                             playsinline 让手机在页面内播放；preload=metadata 先读到总时长，
-                             结尾渐弱那段要用到 video.duration -->
+                        
                         <video id="myVideo" controls muted playsinline preload="metadata"
                             poster="images/video-cover.jpg">
                             <source src="media/demo11.mp4" type="video/mp4">
-                            您的浏览器不支持 video 标签，或 media/ 目录中缺少视频文件。
+                          
                         </video>
-                        <!-- MP3 的标准 MIME 是 audio/mpeg，写成 audio/mp3 部分浏览器会跳过 -->
+                      
                         <audio id="myAudio" controls preload="metadata">
                             <source src="media/BGM.mp3" type="audio/mpeg">
-                            您的浏览器不支持 audio 标签，或 media/ 目录中缺少音频文件。
+                           
                         </audio>
                         <p class="tip">提示：点一下视频的播放键，音乐会自动从头跟着响；拖动进度条时音乐位置会跟着跳。</p>
                     </div>
@@ -154,20 +152,20 @@
     </div>
     <a href="#top" id="backtop" title="回到顶部">↑</a>
 
-    <!-- JS 写在 </body> 之前：此时 video / audio 都已解析，getElementById 才拿得到元素 -->
+  
     <script>
         (function () {
             var video = document.getElementById('myVideo');
             var bgm = document.getElementById('myAudio');
             if (!video || !bgm) return;
 
-            var MAX_VOL = 0.35;   /* 音乐只当背景，压在人声/画面之后 */
-            var FADE = 2;         /* 结尾最后 2 秒渐弱，避免硬切 */
+            var MAX_VOL = 0.35;   
+            var FADE = 2;        
 
             bgm.volume = MAX_VOL;
             bgm.loop = false;
 
-            /* 把音乐时间点对齐到视频当前时间；音乐比视频长，只往前对，不回头 */
+          
             function alignAudio() {
                 try {
                     if (!isFinite(video.currentTime)) return;
@@ -179,7 +177,7 @@
                         bgm.currentTime = target;
                     }
                 } catch (e) {
-                    /* 音频元数据还没加载完时直接赋值会抛异常，这里静默跳过 */
+                  
                 }
             }
 
@@ -203,7 +201,7 @@
                 bgm.volume = MAX_VOL;
             });
 
-            /* 拖动进度条：先停，落点后再对齐续播，不然画面在 40 秒而音乐还在原处 */
+           
             video.addEventListener('seeking', function () {
                 bgm.pause();
             });
@@ -224,7 +222,7 @@
                 }
             });
 
-            /* 反向联动：直接点音频控件时让视频跟着走，两个控件不会一个动一个停 */
+        
             bgm.addEventListener('play', function () {
                 if (video.paused) {
                     var p = video.play();
